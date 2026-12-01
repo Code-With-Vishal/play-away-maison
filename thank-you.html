@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're on the list · Play Away Maison</title>
+<meta name="description" content="Check your inbox to confirm your spot on the Play Away Maison waitlist.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#2F4A3C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232F4A3C'/%3E%3Ccircle cx='32' cy='36' r='14' fill='%23E8A76A'/%3E%3Crect x='10' y='44' width='44' height='3' fill='%23F3E9DC'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/yeseva-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<!--
+  ================================================================
+  AD PIXELS (paste before running ads). Nothing below runs until you
+  remove the comment markers. Use the exact snippet from each platform
+  if it differs from this. Fire the conversion event on this page only,
+  because this page only opens after a successful signup.
+  ================================================================
+
+  META PIXEL: Events Manager > Data sources > your Pixel > Set up > Install code manually.
+  Replace YOUR_META_PIXEL_ID. Use CompleteRegistration or Lead (pick one, not both).
+
+  <script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', 'YOUR_META_PIXEL_ID');
+  fbq('track', 'PageView');
+  fbq('track', 'CompleteRegistration');   // or: fbq('track', 'Lead');
+  </script>
+
+  TIKTOK PIXEL: Ads Manager > Assets > Events > Web events > Manage > your Pixel > Set up manually.
+  Replace YOUR_TIKTOK_PIXEL_ID. SubmitForm is the signup event.
+
+  <script>
+  !function (w, d, t) {
+    w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+    ttq.load('YOUR_TIKTOK_PIXEL_ID');
+    ttq.page();
+    ttq.track('SubmitForm');
+  }(window, document, 'ttq');
+  </script>
+-->
+<style>
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/montserrat-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-style:italic;font-weight:300;font-display:swap;src:url(assets/fonts/montserrat-latin-300-italic.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/montserrat-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/montserrat-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/montserrat-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Yeseva One';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/yeseva-one-latin-400-normal.woff2) format('woff2')}
+:root{--dune:#F3E9DC;--paper:#F7F0E6;--clay:#C98B73;--apricot:#E8A76A;--palm:#2F4A3C;--palm-deep:#22382D;--clay-ink:#9C5A43;--espresso:#2B211C;--pool:#9DBFC4;--display:'Yeseva One',Georgia,serif;--body:'Montserrat',system-ui,sans-serif;--wrap:1240px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);font-weight:300;color:var(--espresso);background:var(--paper);line-height:1.75;font-size:16.5px;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+a[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--apricot);outline-offset:4px;border-radius:4px}
+::selection{background:var(--apricot);color:var(--espresso)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+.eyebrow{font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;font-weight:500;color:var(--clay-ink)}
+h1,h2{font-family:var(--display);font-weight:400;line-height:1.05;letter-spacing:-.005em}
+h1{font-size:clamp(40px,6vw,84px)}
+h1 .script{color:var(--clay-ink)}
+.btn{display:inline-flex;align-items:center;gap:12px;border:1px solid currentColor;border-radius:999px;padding:16px 30px;font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;text-decoration:none;font-weight:500;background:none;color:inherit;transition:background .3s,border-color .3s,color .3s}
+.btn.solid{background:var(--apricot);border-color:var(--apricot);color:var(--espresso)}
+.btn.solid:hover{background:var(--palm);border-color:var(--palm);color:var(--dune)}
+.btn.ghost:hover{background:var(--espresso);color:var(--dune);border-color:var(--espresso)}
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(247,240,230,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(43,33,28,.08)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:82px}
+.logo{font-family:var(--display);font-size:20px;letter-spacing:.1em;text-decoration:none;white-space:nowrap;display:flex;align-items:baseline;gap:10px}
+.logo small{font-family:var(--body);font-size:9.5px;letter-spacing:.45em;font-weight:500}
+.back{font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;text-decoration:none;font-weight:500;border-bottom:1px solid currentColor;padding-bottom:4px}
+main{flex:1}
+/* footer */
+footer{background:var(--espresso);color:var(--dune);padding:64px 0 36px}
+footer .big{font-family:var(--display);font-size:clamp(34px,6vw,80px);line-height:.95;letter-spacing:.02em}
+footer .row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:44px;padding-top:26px;border-top:1px solid rgba(243,233,220,.15);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+footer .links{display:flex;gap:28px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--apricot)}
+@media (max-width:900px){
+  .wrap{padding:0 22px}
+  nav .wrap{height:68px}
+  .logo{font-size:15px;letter-spacing:.14em}.logo small{display:none}
+  .back{font-size:10px;letter-spacing:.2em}
+  footer .row{font-size:11px;letter-spacing:.16em}
+}
+
+
+main{display:grid;place-items:center;padding:120px 0 90px;text-align:center;position:relative;overflow:hidden}
+.sun{position:absolute;left:50%;top:50%;width:min(78vw,620px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(232,167,106,.55),rgba(201,139,115,.22) 55%,rgba(247,240,230,0) 72%);transform:translate(-50%,-46%);animation:rise 2.2s cubic-bezier(.2,.7,.2,1) both;z-index:0}
+.ty{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:0 24px}
+.ty .eyebrow{display:block;margin-bottom:26px;animation:up .9s .2s both}
+.ty h1{animation:up 1s .35s both}
+.ty p{margin:28px auto 0;max-width:540px;font-size:17px;animation:up 1s .55s both}
+.ty .note{font-size:13.5px;opacity:.75;margin-top:18px;animation:up 1s .7s both}
+.actions{display:flex;gap:22px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:44px;animation:up 1s .85s both}
+.actions .home{font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;text-decoration:none;font-weight:500;border-bottom:1px solid currentColor;padding-bottom:4px}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translate(-50%,10%) scale(.82)}to{opacity:1;transform:translate(-50%,-46%) scale(1)}}
+@media (prefers-reduced-motion:reduce){.sun,.ty *{animation:none!important}}
+@media (max-width:900px){main{padding:90px 0 70px}.ty p{font-size:16px}}
+
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a href="index.html" class="logo">PLAY AWAY <small>MAISON</small></a>
+    <a href="index.html" class="back">Back to home</a>
+  </div>
+</nav>
+<main>
+  <div class="sun" aria-hidden="true"></div>
+  <div class="ty">
+    <span class="eyebrow">Almost there</span>
+    <h1>You're on <span class="script">the list.</span></h1>
+    <p>One last step: check your inbox for a confirmation email and click the link inside to save your spot. It usually arrives within a minute or two.</p>
+    <p class="note">Can't see it? Look in spam or promotions, and add us to your contacts so the next one lands in your inbox.</p>
+    <div class="actions">
+      <a class="btn solid" data-social="INSTAGRAM_URL" target="_blank" rel="noopener" hidden>Follow on Instagram</a>
+      <a class="home" href="index.html">Back to home</a>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="big">PLAY AWAY MAISON</div>
+    <div class="row">
+      <span>Coachella Valley, California</span>
+      <div class="links"><a href="index.html">Home</a><a data-social="INSTAGRAM_URL" target="_blank" rel="noopener" hidden>Instagram</a><a data-social="TIKTOK_URL" target="_blank" rel="noopener" hidden>TikTok</a><a href="privacy.html">Privacy</a></div>
+    </div>
+  </div>
+</footer>
+<!-- Keep these three values the same as the settings block in index.html. A blank social URL hides that link. -->
+<script>
+window.PAM = {
+  CONTACT_EMAIL: "hello@playawaymaison.com",
+  INSTAGRAM_URL: "",
+  TIKTOK_URL: ""
+};
+(function(){
+  var C = window.PAM;
+  document.querySelectorAll('[data-social]').forEach(function(a){
+    var u = String(C[a.getAttribute('data-social')] || '').trim();
+    if (/^https?:\/\//i.test(u)) { a.href = u; a.hidden = false; } else { a.hidden = true; }
+  });
+  document.querySelectorAll('[data-contact-email]').forEach(function(a){
+    if (C.CONTACT_EMAIL) { a.href = 'mailto:' + C.CONTACT_EMAIL; if (a.hasAttribute('data-show-email')) a.textContent = C.CONTACT_EMAIL; }
+  });
+})();
+</script>
+</body>
+</html>

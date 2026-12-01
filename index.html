@@ -44,7 +44,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--body);font-weight:300;color:var(--espresso);background:var(--paper);line-height:1.7;font-size:16.5px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-family:var(--body);font-weight:300;color:var(--espresso);background:var(--paper);line-height:1.7;font-size:16.5px;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
 /* paper grain over everything */
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -215,7 +215,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:8
 .inc{list-style:none;counter-reset:i}
 .inc li{counter-increment:i;display:grid;grid-template-columns:56px 1fr;align-items:baseline;font-family:var(--display);font-size:clamp(24px,2.4vw,32px);padding:18px 0;border-bottom:1px solid rgba(43,33,28,.22)}
 .inc li::before{content:"0" counter(i);font-family:var(--body);font-size:12px;letter-spacing:.2em}
-.inc .excl{font-family:var(--body);font-size:14px;margin-top:22px;opacity:.8}
+.excl{font-family:var(--body);font-size:14px;margin-top:22px;opacity:.8}
 
 /* ---------- FAQ ---------- */
 .faq{padding:140px 0;background:var(--paper)}
@@ -256,6 +256,8 @@ input:focus,select:focus{outline:none;border-bottom-color:var(--clay)}
 .form-cta .btn{width:100%;justify-content:center;background:var(--palm);border-color:var(--palm);color:var(--dune);padding:19px}
 .form-cta .btn:hover{background:var(--espresso);border-color:var(--espresso)}
 .fine{text-align:center;font-size:12.5px;margin-top:18px;opacity:.7}
+.fine a{text-decoration:underline}
+a[hidden]{display:none!important}
 .msg{display:none;text-align:center;padding:20px 0 10px}
 .msg .sunok{width:74px;height:74px;border-radius:50%;margin:0 auto 22px;background:radial-gradient(circle at 50% 60%,var(--apricot) 0 45%,var(--clay) 46%)}
 .msg h3{font-size:38px;margin-bottom:10px}
@@ -275,7 +277,7 @@ footer .row .links{gap:28px}
 @media (max-width:900px){
   body{font-size:16px}
   .wrap{padding:0 22px}
-  .links a:not(.btn){display:none}
+  nav .links a:not(.btn){display:none}
   .logo{font-size:17px}.logo small{display:none}
   .links .btn{padding:9px 16px;font-size:10px;letter-spacing:.2em}
   .hero-media video{display:block}
@@ -317,8 +319,10 @@ footer .row .links{gap:28px}
   .faq .aside{position:static}
   details p{padding-right:0}
   .formcard{padding:80px 26px 36px}
-  .sticky{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:60;justify-content:space-between;align-items:center;background:var(--palm);color:var(--dune);border-radius:999px;padding:8px 8px 8px 24px;box-shadow:0 14px 34px -10px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
-  .sticky.on{transform:none}
+  .sticky{display:flex;position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;justify-content:space-between;align-items:center;background:var(--palm);color:var(--dune);border-radius:999px;padding:8px 8px 8px 24px;box-shadow:0 14px 34px -10px rgba(0,0,0,.45);transform:translateY(140%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .45s}
+  .sticky.on{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s}
+  /* while the bottom bar is showing, the top nav button steps aside so there is only one CTA on screen */
+  body.has-sticky .links .navcta{opacity:0;visibility:hidden;pointer-events:none}
   .sticky span{font-family:var(--script);font-style:italic;font-weight:300;font-size:14px}
   .sticky a{background:var(--apricot);color:var(--espresso);text-decoration:none;border-radius:999px;padding:12px 20px;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:500}
 }
@@ -423,7 +427,6 @@ details .ans{overflow:hidden}
   .inc li{font-size:21px;padding:14px 0}
   summary{font-size:18px;padding:20px 0}
   .card h3{font-size:38px}
-  .sticky{display:none!important}
 }
 
 /* nav CTA label swap */
@@ -466,18 +469,35 @@ details .ans{overflow:hidden}
      the number in the address bar (app.kit.com/forms/1234567/edit → 1234567).
   2. RETREATS: dates shown on the page, the retreat cards and the form dropdown.
   3. DATES_SHEET_CSV (optional): a Google Sheet published as CSV with columns
-     label, tag, sport, dates. If set, dates come from the sheet instead,
-     so they can be changed without touching this file.
+     label, tag, sport, dates, kit_tag_id (kit_tag_id is optional). Row 1 is the header.
+     If set, dates come from the sheet instead, so they can be changed without
+     touching this file. Values containing commas can be quoted, e.g. "February 18 to 21, 2027".
+  4. HERO_DATE: the small line above the headline. Leave blank to build it
+     automatically from the retreat dates (e.g. "Feb 2027"), or type your own.
+  5. KIT CUSTOM FIELDS: create two custom fields in Kit named exactly
+     "retreat" and "diet" (Kit → Grow → Subscribers → Custom fields), otherwise
+     those two answers are not saved. Optional: kit_tag_id is the numeric ID of a
+     Kit tag (Kit → Grow → Subscribers → Tags, the number in the tag's URL).
+     Leave "" to skip tagging. Never put text here.
+  6. CONTACT_EMAIL, INSTAGRAM_URL, TIKTOK_URL: used in the footer and FAQ.
+     A blank social URL hides that link. Also set them in thank-you.html and privacy.html.
+  7. REDIRECT_THANK_YOU: true sends people to thank-you.html after signing up
+     (this is the page to put your ad pixels on).
 -->
 <script>
 window.PAM = {
   KIT_FORM_ID: "YOUR_FORM_ID",
   RETREATS: [
-    { sport: "Tennis", dates: "February 18 to 21, 2027", label: "Tennis retreat · Feb 18 to 21, 2027", tag: "tennis-feb-2027" },
-    { sport: "Golf",   dates: "February 25 to 28, 2027", label: "Golf retreat · Feb 25 to 28, 2027",   tag: "golf-feb-2027" }
+    { sport: "Tennis", dates: "February 18 to 21, 2027", label: "Tennis retreat · Feb 18 to 21, 2027", tag: "tennis-feb-2027", kit_tag_id: "" },
+    { sport: "Golf",   dates: "February 25 to 28, 2027", label: "Golf retreat · Feb 25 to 28, 2027",   tag: "golf-feb-2027",   kit_tag_id: "" }
   ],
   DIETARY: ["No restrictions","Vegetarian","Vegan","Gluten-free","Dairy-free","Other (we'll ask)"],
-  DATES_SHEET_CSV: ""
+  DATES_SHEET_CSV: "",
+  HERO_DATE: "",
+  CONTACT_EMAIL: "hello@playawaymaison.com",
+  INSTAGRAM_URL: "",
+  TIKTOK_URL: "",
+  REDIRECT_THANK_YOU: true
 };
 </script>
 
@@ -501,7 +521,7 @@ window.PAM = {
   </div>
   <div class="wrap">
     <div>
-      <div class="eyebrow fade-up">Coachella Valley · Feb 2027</div>
+      <div class="eyebrow fade-up">Coachella Valley · <span data-hero-date>Feb 2027</span></div>
       <h1>
         <span class="ln"><span>A little</span></span>
         <span class="ln"><span>time away,</span></span>
@@ -652,7 +672,7 @@ window.PAM = {
         <li>Meals &amp; snacks</li>
         <li>Swag bag</li>
       </ul>
-      <p class="inc excl">Flights are not included.</p>
+      <p class="excl">Flights are not included.</p>
     </div>
   </div>
 </section>
@@ -671,7 +691,7 @@ window.PAM = {
       <details><summary>Where is it?<i></i></summary><p>A private estate in the Coachella Valley. The exact location is shared once you book.</p></details>
       <details><summary>Do I need to be good at tennis or golf?<i></i></summary><p>No. All levels are welcome, and coaching groups are matched to ability.</p></details>
       <details><summary>Can I come on my own?<i></i></summary><p>Yes. Many guests will arrive on their own and leave with new friends.</p></details>
-      <details><summary>Can my friend and I share a room to save costs?<i></i></summary><p>Yes, please <a href="mailto:hello@playawaymaison.com" style="text-decoration:underline">email us</a> for more details.</p></details>
+      <details><summary>Can my friend and I share a room to save costs?<i></i></summary><p>Yes, please <a data-contact-email href="mailto:hello@playawaymaison.com" style="text-decoration:underline">email us</a> for more details.</p></details>
       <details><summary>Will I have my own room?<i></i></summary><p>Yes. Every guest has her own bedroom and her own ensuite bathroom.</p></details>
       <details><summary>What if I need to cancel?<i></i></summary><p>Our cancellation policy will be shared before booking opens.</p></details>
     </div>
@@ -695,7 +715,7 @@ window.PAM = {
         <div class="field"><label for="dt">Dietary preference</label><select id="dt" name="diet"></select></div>
         <div class="form-cta"><button class="btn magnetic" type="submit">Join the waitlist</button></div>
         <div class="err" id="err" role="alert"></div>
-        <p class="fine">No spam. Unsubscribe any time.</p>
+        <p class="fine">No spam. Unsubscribe any time. · <a href="privacy.html">Privacy</a></p>
       </form>
       <div class="msg" id="ok" role="status">
         <div class="sunok"></div>
@@ -711,7 +731,7 @@ window.PAM = {
     <div class="big">PLAY AWAY MAISON<span class="script">A little time away, beautifully spent.</span></div>
     <div class="row">
       <span>Coachella Valley, California</span>
-      <div class="links"><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Privacy</a></div>
+      <div class="links"><a data-social="INSTAGRAM_URL" target="_blank" rel="noopener" hidden>Instagram</a><a data-social="TIKTOK_URL" target="_blank" rel="noopener" hidden>TikTok</a><a href="privacy.html">Privacy</a></div>
     </div>
   </div>
 </footer>
@@ -723,18 +743,57 @@ window.PAM = {
   var C = window.PAM;
   var arrow = '<svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M0 5h15M11 1l4 4-4 4" stroke="currentColor"/></svg>';
 
+  function esc(v){ return String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  /* RFC 4180 CSV parser: quoted fields may contain commas, line breaks and "" (an escaped quote) */
+  function parseCSV(text){
+    text = String(text).replace(/^\uFEFF/, '');
+    var rows = [], row = [], f = '', q = false, c;
+    for (var i = 0; i < text.length; i++) {
+      c = text.charAt(i);
+      if (q) {
+        if (c === '"') { if (text.charAt(i + 1) === '"') { f += '"'; i++; } else { q = false; } }
+        else { f += c; }
+      } else if (c === '"') { q = true; }
+      else if (c === ',') { row.push(f); f = ''; }
+      else if (c === '\n' || c === '\r') {
+        if (c === '\r' && text.charAt(i + 1) === '\n') i++;
+        row.push(f); rows.push(row); row = []; f = '';
+      } else { f += c; }
+    }
+    if (f !== '' || row.length) { row.push(f); rows.push(row); }
+    return rows.filter(function(r){ return r.some(function(x){ return x.trim() !== ''; }); });
+  }
+
+  /* hero line: C.HERO_DATE if set, otherwise built from the first and last retreat dates */
+  function heroDate(R){
+    if (C.HERO_DATE) return C.HERO_DATE;
+    function parse(r){
+      var m = /^\s*([A-Za-z]{3,})\.?\s+\d.*?(\d{4})\s*$/.exec((r && r.dates) || '');
+      return m ? { m: m[1].charAt(0).toUpperCase() + m[1].slice(1, 3).toLowerCase(), y: m[2] } : null;
+    }
+    var a = parse(R[0]), z = parse(R[R.length - 1]);
+    if (!a || !z) return '';
+    if (a.y === z.y) return a.m === z.m ? a.m + ' ' + a.y : a.m + ' to ' + z.m + ' ' + a.y;
+    return a.m + ' ' + a.y + ' to ' + z.m + ' ' + z.y;
+  }
+
+  var current = C.RETREATS;
   function render(R){
+    current = R;
+    var hd = heroDate(R);
+    if (hd) document.querySelectorAll('[data-hero-date]').forEach(function(el){ el.textContent = hd; });
     document.getElementById('rt').innerHTML = '<option value="" disabled selected>Choose a retreat</option>' +
-      R.map(function(r){ return '<option value="'+r.tag+'">'+r.label+'</option>'; }).join('') +
+      R.map(function(r){ return '<option value="'+esc(r.tag)+'">'+esc(r.label)+'</option>'; }).join('') +
       '<option value="future-dates">Tell me about future dates</option>';
     document.querySelectorAll('[data-retreat-inline]').forEach(function(el){
       el.textContent = R.map(function(r){ return r.label; }).join(' and ');
     });
     document.querySelector('[data-cards]').innerHTML = R.map(function(r,i){
-      return '<a href="#waitlist" class="card '+(r.sport||'').toLowerCase()+' reveal'+(i?' d1':'')+'" data-tag="'+r.tag+'">' +
+      return '<a href="#waitlist" class="card '+(r.sport||'').toLowerCase()+' reveal'+(i?' d1':'')+'" data-tag="'+esc(r.tag)+'">' +
         '<span class="sunmark"></span>' +
-        '<div><div class="kicker">Retreat 0'+(i+1)+'</div><h3>'+(r.sport||r.label)+'</h3><div class="when">'+(r.dates||'')+'</div></div>' +
-        '<div class="go"><span class="cardbtn">Join the '+(r.sport||'').toLowerCase()+' waitlist '+arrow+'</span></div></a>';
+        '<div><div class="kicker">Retreat 0'+(i+1)+'</div><h3>'+esc(r.sport||r.label)+'</h3><div class="when">'+esc(r.dates||'')+'</div></div>' +
+        '<div class="go"><span class="cardbtn">Join the '+esc((r.sport||'').toLowerCase())+' waitlist '+arrow+'</span></div></a>';
     }).join('');
     document.querySelectorAll('[data-cards] .card').forEach(function(c){
       c.addEventListener('click', function(){ document.getElementById('rt').value = c.dataset.tag; });
@@ -748,12 +807,20 @@ window.PAM = {
 
   document.getElementById('dt').innerHTML = C.DIETARY.map(function(d){ return '<option>'+d+'</option>'; }).join('');
   render(C.RETREATS);
+  document.querySelectorAll('[data-social]').forEach(function(a){
+    var u = String(C[a.getAttribute('data-social')] || '').trim();
+    if (/^https?:\/\//i.test(u)) { a.href = u; a.hidden = false; } else { a.hidden = true; }
+  });
+  document.querySelectorAll('[data-contact-email]').forEach(function(a){
+    if (C.CONTACT_EMAIL) a.href = 'mailto:' + C.CONTACT_EMAIL;
+  });
   document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
 
   if (C.DATES_SHEET_CSV) {
     fetch(C.DATES_SHEET_CSV).then(function(r){ return r.text(); }).then(function(t){
-      var rows = t.trim().split(/\r?\n/).slice(1).map(function(l){
-        var p = l.split(','); return { label:(p[0]||'').trim(), tag:(p[1]||'').trim(), sport:(p[2]||'').trim(), dates:(p[3]||'').trim() };
+      var rows = parseCSV(t).slice(1).map(function(p){
+        function g(i){ return (p[i] || '').trim(); }
+        return { label:g(0), tag:g(1), sport:g(2), dates:g(3), kit_tag_id:g(4) };
       }).filter(function(r){ return r.label && r.tag; });
       if (rows.length) render(rows);
     }).catch(function(){});
@@ -765,7 +832,9 @@ window.PAM = {
     var y = window.scrollY;
     nav.classList.toggle('solid', y > 30);
     var r = wl.getBoundingClientRect();
-    sticky.classList.toggle('on', y > window.innerHeight * .8 && r.top > window.innerHeight);
+    var on = y > window.innerHeight * .8 && r.top > window.innerHeight;
+    sticky.classList.toggle('on', on);
+    document.body.classList.toggle('has-sticky', on);
   }
   window.addEventListener('scroll', onScroll, { passive:true }); onScroll();
 
@@ -780,16 +849,23 @@ window.PAM = {
       err.style.display = 'block'; return;
     }
     var btn = form.querySelector('button'); btn.disabled = true; btn.textContent = 'Saving your spot…';
-    function done(){ form.style.display = 'none'; document.getElementById('ok').style.display = 'block'; }
+    function done(){
+      form.style.display = 'none'; document.getElementById('ok').style.display = 'block';
+      /* let the little burst of suns play, then go to the thank-you page */
+      if (C.REDIRECT_THANK_YOU === true) setTimeout(function(){ window.location.href = 'thank-you.html'; }, 1700);
+    }
 
     if (C.KIT_FORM_ID === 'YOUR_FORM_ID') { setTimeout(done, 700); return; } /* draft preview mode */
 
     var body = new FormData();
     body.append('email_address', em);
     body.append('first_name', fn);
-    body.append('fields[retreat]', rt);
+    var sel = current.filter(function(r){ return r.tag === rt; })[0];
+    body.append('fields[retreat]', sel ? sel.label : (rt === 'future-dates' ? 'Tell me about future dates' : rt));
     body.append('fields[diet]', form.diet.value);
-    body.append('tags[]', rt);
+    /* tags[] only takes a numeric Kit tag ID. Never a text slug. */
+    var tid = sel ? String(sel.kit_tag_id == null ? '' : sel.kit_tag_id).trim() : '';
+    if (/^\d+$/.test(tid)) body.append('tags[]', tid);
     fetch('https://app.kit.com/forms/' + C.KIT_FORM_ID + '/subscriptions', {
       method:'POST', body:body, headers:{ 'Accept':'application/json' }
     }).then(function(r){ if (!r.ok) throw new Error(); done(); })
